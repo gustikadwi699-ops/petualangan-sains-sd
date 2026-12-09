@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Petualangan Sains SD</title>
+<meta name="claude:search" content="Media pembelajaran interaktif IPA untuk siswa SD dalam bahasa Indonesia. Ada empat bab: listrik dan magnet, batuan tanah dan longsor, bunyi dan cahaya, tata surya dan iklim. Setiap bab punya video penjelasan bernarasi, percobaan virtual, dan kuis. Mirip simulasi PhET dan kuis edukasi anak.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8f5ff;--card:#fff;--ink:#17324d;--mut:#4d6a85;--line:#c9dff1;--btn:#ffc533;--btnt:#17324d;--ok:#bdf0cf;--no:#ffd0ca;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f2236;--card:#17324d;--ink:#eaf4ff;--mut:#9db8d1;--line:#2b4d6e;--ok:#1f6b43;--no:#8a3329;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f2236;--card:#17324d;--ink:#eaf4ff;--mut:#9db8d1;--line:#2b4d6e;--ok:#1f6b43;--no:#8a3329;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Fredoka,"Trebuchet MS",sans-serif;font-size:17px;line-height:1.5}
+main{max-width:760px;margin:0 auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+h1{font-size:26px;margin:0}h2{font-size:21px;margin:0 0 8px}
+.star{background:var(--btn);color:var(--btnt);border-radius:99px;padding:4px 14px;font-weight:600}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px 0}
+nav button{flex:0 0 auto;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:8px 14px;font:inherit;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--btn);color:var(--btnt);border-color:var(--btn);font-weight:600}
+section{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;margin-bottom:14px}
+button{font:inherit}
+.row button,.q button{background:var(--btn);color:var(--btnt);border:0;border-radius:12px;padding:8px 14px;cursor:pointer;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+button:focus-visible,input:focus-visible{outline:3px solid #6a4dff;outline-offset:2px}
+.stage{background:linear-gradient(#bfe6ff,#e8f5ff);border-radius:16px;height:150px;display:grid;place-items:center}
+.em{font-size:64px;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.cap{font-size:19px;min-height:84px;margin:10px 0 6px}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#2f9e5b;transition:width .4s}
+svg{width:100%;height:auto;display:block}
+.say{color:var(--mut);margin:4px 0}
+input[type=range]{width:180px}
+.q{border-top:2px dashed var(--line);padding:10px 0}
+.q button.ok{background:var(--ok);color:var(--ink)}.q button.no{background:var(--no);color:var(--ink)}
+.planet{cursor:pointer}
+.slide{animation:sl 2s ease-in forwards}@keyframes sl{to{transform:translate(70px,60px)}}
+@media(prefers-reduced-motion:reduce){.em,.slide{animation:none}}
+</style></head><body><main>
+<header><h1>Petualangan Sains SD</h1><span class="star">⭐ <span id="sc">0</span>/12</span></header>
+<nav id="tabs" role="tablist"></nav>
+<section><h2>Video penjelasan</h2><div id="vid"></div></section>
+<section><h2>Ayo coba sendiri</h2><div id="lab"></div></section>
+<section><h2>Kuis</h2><div id="qz"></div></section>
+</main>
+<script>
+const $=s=>document.querySelector(s),score={};
+const M=[
+{t:"💡 Listrik & Magnet",sc:[
+["🔋➡️💡","Halo teman-teman! Listrik itu seperti air yang mengalir lewat kabel. Aliran listrik disebut arus."],
+["🔋🔌💡","Supaya lampu menyala, listrik harus mengalir melingkar dari baterai ke lampu, lalu kembali ke baterai. Ini namanya rangkaian tertutup."],
+["🔘💡","Saklar itu seperti pintu. Saklar ditutup, lampu menyala. Saklar dibuka, aliran listrik terputus, lampu pun mati."],
+["🧲📎","Magnet bisa menarik benda dari besi, seperti paku dan penjepit kertas. Makin dekat magnet, makin kuat tariknya."],
+["🧲↔️🧲","Magnet punya dua kutub, utara dan selatan. Kutub yang sama saling menolak, kutub yang berbeda saling menarik. Sekarang, ayo coba sendiri!"]],
+q:[["Lampu menyala jika rangkaian listriknya…",["terbuka","tertutup","dibasahi"],1,"Arus harus mengalir melingkar."],
+["Magnet menarik benda dari…",["kertas","plastik","besi"],2,"Besi adalah benda magnetik."],
+["Kutub magnet yang sama akan…",["saling menolak","saling menarik","diam saja"],0,"Utara dengan utara saling menolak."]]},
+{t:"⛰️ Batuan, Tanah & Longsor",sc:[
+["⛰️🪨","Bumi kita tersusun dari batuan. Batuan yang lapuk perlahan berubah menjadi tanah."],
+["🌱🟫","Tanah yang subur ada di lapisan atas. Akar tumbuhan menahan tanah supaya tidak mudah hanyut."],
+["🌧️⛰️","Kalau hujan deras turun di lereng yang curam, tanah menjadi jenuh air dan berat. Tanah bisa meluncur turun. Itulah longsor."],
+["🌳🛡️","Menanam pohon di lereng membuat tanah kuat. Jangan menebang pohon sembarangan ya!"],
+["🚨🏃","Kalau ada tanda bahaya, seperti retakan tanah atau hujan lebat berhari-hari, segera menjauh dan beri tahu orang dewasa."]],
+q:[["Penyebab longsor adalah…",["lereng curam dan hujan deras","angin sepoi-sepoi","salju tipis"],0,"Lereng curam ditambah air hujan membuat tanah meluncur."],
+["Apa yang menahan tanah di lereng?",["plastik","akar pohon","pasir"],1,"Akar mengikat tanah."],
+["Jika ada tanda longsor, kita harus…",["bermain di sana","menjauh dan lapor","tidur"],1,"Selamatkan diri dan beri tahu orang dewasa."]]},
+{t:"🔊 Bunyi & Cahaya",sc:[
+["🥁🔊","Bunyi terjadi karena benda bergetar. Pegang lehermu saat bicara, terasa bergetar kan?"],
+["🌊🔉","Getaran itu merambat sebagai gelombang lewat udara sampai ke telinga kita. Gelombang besar berarti bunyi keras."],
+["🎵⬆️","Getaran cepat membuat nada tinggi. Getaran lambat membuat nada rendah. Coba bandingkan suara seruling dan drum!"],
+["🔦➡️","Cahaya merambat lurus. Karena itu, benda yang menghalangi cahaya membentuk bayangan."],
+["🌈🔺","Cahaya putih bisa terurai menjadi warna pelangi saat melewati prisma, atau saat hujan bertemu matahari."]],
+q:[["Bunyi dihasilkan oleh benda yang…",["diam","bergetar","dingin"],1,"Tanpa getaran tidak ada bunyi."],
+["Nada tinggi berasal dari getaran yang…",["cepat","lambat","tidak ada"],0,"Makin cepat getarannya, makin tinggi nadanya."],
+["Bayangan terbentuk karena cahaya…",["membelok terus","merambat lurus","hilang"],1,"Cahaya terhalang benda."]]},
+{t:"🪐 Tata Surya & Iklim",sc:[
+["☀️🪐","Di pusat tata surya ada Matahari, bintang yang memberi kita cahaya dan panas."],
+["🌍🌙","Delapan planet mengelilingi Matahari, termasuk Bumi tempat kita tinggal. Bulan mengelilingi Bumi."],
+["🔄🌍","Bumi berputar pada porosnya sehingga ada siang dan malam. Bumi juga mengelilingi Matahari selama satu tahun."],
+["🌳🏭","Hutan menyerap gas pembuat panas di udara. Kalau hutan ditebang, udara menjadi lebih panas."],
+["🌡️🌍","Bumi yang makin panas membuat iklim berubah, misalnya banjir dan kemarau panjang. Ayo rawat hutan dan tanam pohon!"]],
+q:[["Pusat tata surya adalah…",["Bumi","Bulan","Matahari"],2,"Semua planet mengelilingi Matahari."],
+["Siang dan malam terjadi karena Bumi…",["berputar pada porosnya","meledak","berhenti"],0,"Rotasi Bumi."],
+["Menebang hutan membuat bumi…",["lebih dingin","lebih panas","tetap sama"],1,"Hutan membantu mendinginkan udara."]]}];
+
+function video(m,b){let i=0,pl=0,tk=0,tm;
+b.innerHTML='<div class="stage"><div id="vE" class="em"></div></div><p id="vT" class="cap"></p><div class="bar"><i id="vP"></i></div><div class="row"><button id="vB">▶ Putar video</button><button id="vR">⟲ Ulangi</button></div>';
+const show=()=>{$("#vE").textContent=m.sc[i][0];$("#vT").textContent=m.sc[i][1];$("#vP").style.width=(i+1)/m.sc.length*100+"%"};
+function say(){const my=++tk;clearTimeout(tm);show();const tx=m.sc[i][1];let done=0;
+const nx=()=>{if(done||my!==tk||!pl)return;done=1;if(i<m.sc.length-1){i++;say()}else{pl=0;$("#vB").textContent="▶ Putar lagi"}};
+try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(tx);u.lang="id-ID";u.rate=.92;u.onend=()=>setTimeout(nx,700);speechSynthesis.speak(u)}catch(e){}
+tm=setTimeout(nx,tx.length*110+3500)}
+function stop(){pl=0;tk++;clearTimeout(tm);try{speechSynthesis.cancel()}catch(e){}$("#vB").textContent="▶ Lanjut"}
+$("#vB").onclick=()=>{if(pl){stop();return}pl=1;$("#vB").textContent="⏸ Jeda";if(i>=m.sc.length-1&&$("#vP").style.width==="100%"&&tk>0)i=0;say()};
+$("#vR").onclick=()=>{i=0;pl=1;$("#vB").textContent="⏸ Jeda";say()};
+show()}
+
+const labs=[
+b=>{let on=0,n=1;
+b.innerHTML='<svg viewBox="0 0 340 170" id="ck" role="img" aria-label="Rangkaian listrik"></svg><div class="row"><button id="sw"></button><button id="bt"></button></div><p class="say" id="ls"></p><hr><div class="row"><label>Jarak magnet <input type="range" id="md" min="0" max="100" value="90"></label></div><svg viewBox="0 0 340 70" id="mg" role="img" aria-label="Magnet dan penjepit kertas"></svg><p class="say" id="ms"></p>';
+const d=()=>{const o=on?n/3:0;
+$("#ck").innerHTML=`<rect x="40" y="35" width="260" height="100" rx="14" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="170" cy="35" r="${20+o*8}" fill="#ffc533" fill-opacity="${.12+o*.88}" stroke="currentColor" stroke-width="3"/><text x="170" y="42" text-anchor="middle" font-size="22">💡</text><rect x="22" y="70" width="36" height="30" rx="6" fill="#e8503f"/><text x="40" y="91" text-anchor="middle" font-size="15" fill="#fff">🔋×${n}</text><rect x="150" y="124" width="40" height="22" fill="var(--card)"/><line x1="152" y1="135" x2="${on?188:180}" y2="${on?135:112}" stroke="#6a4dff" stroke-width="6" stroke-linecap="round"/>`;
+$("#sw").textContent=on?"Saklar: NYALA":"Saklar: MATI";$("#bt").textContent="Baterai: "+n+" (tambah)";
+$("#ls").textContent=!on?"Saklar terbuka, listrik tidak mengalir.":["","Lampu menyala redup.","Lampu lebih terang!","Lampu sangat terang!"][n]};
+$("#sw").onclick=()=>{on=!on;d()};$("#bt").onclick=()=>{n=n%3+1;d()};d();
+const m=()=>{const v=+$("#md").value,s=v<45;$("#mg").innerHTML=`<text x="10" y="50" font-size="40">🧲</text><text x="${s?62:90+v*1.9}" y="48" font-size="30">📎</text>`;$("#ms").textContent=s?"Penjepit kertas tertarik ke magnet!":"Terlalu jauh, magnet belum menarik. Dekatkan lagi!"};
+$("#md").oninput=m;m()},
+b=>{b.innerHTML='<svg viewBox="0 0 360 200" id="hl" role="img" aria-label="Lereng bukit"></svg><div class="row"><label>Kemiringan <input type="range" id="sl" min="10" max="60" value="30"></label><label><input type="checkbox" id="tr"> Ada pohon</label><label><input type="checkbox" id="rn"> Hujan deras</label></div><div class="bar"><i id="rk"></i></div><p class="say" id="rs"></p>';
+const d=()=>{const s=+$("#sl").value,t=$("#tr").checked,r=$("#rn").checked,top=175-s*2.4;
+let risk=s/60*50+(r?30:0)+(t?-20:15);risk=Math.max(5,Math.min(100,risk));
+let tx="";if(t)for(const x of[60,95,130,165])tx+=`<text x="${x-10}" y="${175-(x-20)/160*(175-top)+4}" font-size="26">🌳</text>`;
+$("#hl").innerHTML=`<polygon points="20,175 180,${top} 340,175" fill="#8b5e3c"/>${tx}${r?'<text x="150" y="30" font-size="34">🌧️🌧️🌧️</text>':""}${risk>65?'<text class="slide" x="120" y="'+(top+30)+'" font-size="30">🪨</text>':""}`;
+const k=$("#rk");k.style.width=risk+"%";k.style.background=risk>65?"#e8503f":risk>40?"#ffc533":"#2f9e5b";
+$("#rs").textContent=risk>65?"BAHAYA! Tanah bisa longsor. Tanam pohon dan jangan menebang!":risk>40?"Waspada. Lereng cukup rawan.":"Aman. Tanah tertahan dengan baik."};
+for(const i of["sl","tr","rn"])$("#"+i).oninput=d;d()},
+b=>{let ac;b.innerHTML='<svg viewBox="0 0 340 90" id="wv" role="img" aria-label="Gelombang bunyi"></svg><div class="row"><label>Keras <input type="range" id="vo" min="10" max="100" value="50"></label><label>Nada <input type="range" id="fr" min="1" max="10" value="4"></label><button id="pl">🔊 Dengarkan</button></div><p class="say" id="ws"></p><hr><div class="row"><label>Jarak benda ke lampu <input type="range" id="ob" min="80" max="240" value="160"></label></div><svg viewBox="0 0 340 130" id="sh" role="img" aria-label="Bayangan benda"></svg><p class="say">Makin dekat benda ke lampu, makin besar bayangannya. Cahaya merambat lurus.</p>';
+const w=()=>{const a=$("#vo").value*.4,f=$("#fr").value;let p="M0 45";for(let x=0;x<=340;x+=3)p+=` L${x} ${45-a*Math.sin(x*f*.03)}`;
+$("#wv").innerHTML=`<path d="${p}" fill="none" stroke="#6a4dff" stroke-width="3"/>`;
+$("#ws").textContent=(+$("#vo").value>60?"Bunyi keras (gelombang tinggi), ":"Bunyi pelan (gelombang kecil), ")+(f>5?"nada tinggi (getaran rapat).":"nada rendah (getaran renggang).")};
+$("#vo").oninput=$("#fr").oninput=w;w();
+$("#pl").onclick=()=>{try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=150+$("#fr").value*90;g.gain.value=$("#vo").value/400;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+1)}catch(e){}};
+const s=()=>{const x=+$("#ob").value,h=Math.min(120,30*280/(x-40));$("#sh").innerHTML=`<text x="4" y="75" font-size="34">💡</text><rect x="${x}" y="45" width="10" height="30" fill="#e8503f"/><rect x="320" y="${65-h/2}" width="12" height="${h}" fill="#17324d" stroke="currentColor"/><line x1="40" y1="60" x2="320" y2="60" stroke="#ffc533" stroke-dasharray="4"/>`};
+$("#ob").oninput=s;s()},
+b=>{const P=[["Merkurius",28,4,"#a89"],["Venus",42,7,"#e8b04f"],["Bumi",56,10,"#3b8de8"],["Mars",70,14,"#e8503f"],["Jupiter",92,22,"#d9a066"],["Saturnus",112,30,"#e6cf8a"],["Uranus",132,40,"#7fd8e0"],["Neptunus",152,50,"#4a63e8"]],F={Merkurius:"Planet terkecil dan paling dekat Matahari.",Venus:"Planet paling panas.",Bumi:"Satu-satunya planet yang kita tahu ada kehidupan.",Mars:"Planet merah.",Jupiter:"Planet terbesar.",Saturnus:"Punya cincin yang indah.",Uranus:"Berputar miring seperti menggelinding.",Neptunus:"Planet terjauh dan sangat dingin."};
+b.innerHTML='<svg viewBox="-170 -170 340 340" role="img" aria-label="Tata surya">'+'<circle r="14" fill="#ffc533"/>'+P.map(([n,r,t,c])=>`<circle r="${r}" fill="none" stroke="var(--line)"/><g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="${t*2}s" repeatCount="indefinite"/><circle class="planet" data-n="${n}" cx="${r}" r="7" fill="${c}"><title>${n}</title></circle></g>`).join("")+'</svg><p class="say" id="pi">Klik sebuah planet untuk mengenalnya.</p><hr><div class="row"><label>Hutan tersisa <input type="range" id="ht" min="0" max="100" value="100"></label></div><p id="hs" style="font-size:30px;margin:0"></p><p class="say" id="hx"></p>';
+b.onclick=e=>{const n=e.target.dataset&&e.target.dataset.n;if(n)$("#pi").textContent=n+": "+F[n]};
+const h=()=>{const v=+$("#ht").value;$("#hs").textContent="🌳".repeat(Math.ceil(v/20))+" "+(v<35?"🌡️🔥":v<70?"🌡️":"🙂");$("#hx").textContent=v<35?"Hutan hampir habis, udara jadi sangat panas dan iklim berubah.":v<70?"Hutan berkurang, udara mulai lebih panas.":"Hutan lebat menjaga udara tetap sejuk."};
+$("#ht").oninput=h;h()}];
+
+function quiz(m,b,mi){b.innerHTML=m.q.map((q,qi)=>`<div class="q"><b>${qi+1}. ${q[0]}</b><div class="row">${q[1].map((o,oi)=>`<button data-q="${qi}" data-o="${oi}">${o}</button>`).join("")}</div><p class="say"></p></div>`).join("");
+b.onclick=e=>{const t=e.target.closest("button");if(!t)return;const qi=+t.dataset.q,q=m.q[qi],box=t.closest(".q"),p=box.querySelector(".say");if(box.dataset.done)return;
+if(+t.dataset.o===q[2]){box.dataset.done=1;t.classList.add("ok");p.textContent="Benar! "+q[3];score[mi+"-"+qi]=1;$("#sc").textContent=Object.keys(score).length}else{t.classList.add("no");t.disabled=true;p.textContent="Belum tepat, coba lagi ya!"}}}
+
+function open(i){try{speechSynthesis.cancel()}catch(e){}
+[...$("#tabs").children].forEach((b,j)=>b.setAttribute("aria-selected",i===j));
+video(M[i],$("#vid"));labs[i]($("#lab"));quiz(M[i],$("#qz"),i)}
+$("#tabs").innerHTML=M.map((m,i)=>`<button role="tab" data-i="${i}">${m.t}</button>`).join("");
+$("#tabs").onclick=e=>{const b=e.target.closest("button");if(b)open(+b.dataset.i)};
+open(0);
+</script></body></html>
